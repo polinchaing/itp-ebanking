@@ -12,4 +12,5 @@ public interface CustomerQueryService {
     PageResponse getAllCustomer(int pageNumber, int pageSize);
 
     List<?>getCustomerHistory(UUID customerId);
+
 }

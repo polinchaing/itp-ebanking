@@ -3,12 +3,15 @@ package co.istad.polin.customer_service.rest;
 import co.istad.polin.customer_service.application.CustomerService;
 import co.istad.polin.customer_service.application.dto.create.CreateCustomerRequest;
 import co.istad.polin.customer_service.application.dto.create.CreateCustomerResponse;
+import co.istad.polin.customer_service.application.dto.query.CustomerResponse;
 import co.istad.polin.customer_service.application.dto.update.ChangePhoneNumberRequest;
 import co.istad.polin.customer_service.application.dto.update.ChangePhoneNumberResponse;
 import jakarta.validation.Valid;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.parameters.P;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,5 +40,10 @@ public class CustomerController {
         return customerService.changePhoneNumber(customerId,changePhoneNumberRequest);
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<Boolean> existsCustomer(@PathVariable UUID id) {
+        log.info("Get Customer By Id :{}",id);
+        return customerService.existsCustomer(id);
+    }
 
 }

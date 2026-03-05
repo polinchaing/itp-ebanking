@@ -43,4 +43,5 @@ public class CustomerQueryServiceImpl implements CustomerQueryService{
                 .map(Message::getPayload)
                 .toList();
     }
+
 }

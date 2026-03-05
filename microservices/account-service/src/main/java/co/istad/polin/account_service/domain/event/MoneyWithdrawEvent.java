@@ -1,0 +1,21 @@
+package co.istad.polin.account_service.domain.event;
+
+import co.istad.polin.common.domain.valueobject.AccountId;
+import co.istad.polin.common.domain.valueobject.CustomerId;
+import co.istad.polin.common.domain.valueobject.Money;
+import co.istad.polin.common.domain.valueobject.TransactionId;
+import lombok.Builder;
+
+import java.time.ZonedDateTime;
+
+@Builder
+public record MoneyWithdrawEvent(
+        AccountId accountId,
+        CustomerId customerId,
+        TransactionId transactionId,
+        Money amount,
+        Money newBalance,
+        String remarks,
+        ZonedDateTime createdAt
+) {
+}

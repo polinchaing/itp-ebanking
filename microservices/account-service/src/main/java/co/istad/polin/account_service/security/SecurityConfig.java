@@ -16,7 +16,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http){
 
         http.authorizeHttpRequests(request->request
-                .anyRequest().authenticated()
+                .anyRequest().permitAll()
                 );
 
         http.csrf(token-> token.disable());

@@ -6,11 +6,13 @@ import co.istad.polin.customer_service.application.dto.create.CreateCustomerResp
 import co.istad.polin.customer_service.application.dto.update.ChangePhoneNumberRequest;
 import co.istad.polin.customer_service.application.dto.update.ChangePhoneNumberResponse;
 import co.istad.polin.customer_service.application.mapper.CustomerApplicationMapper;
+import co.istad.polin.customer_service.data.repository.CustomerRepository;
 import co.istad.polin.customer_service.domain.command.ChangePhoneNumberCommand;
 import co.istad.polin.customer_service.domain.command.CreateCustomerCommand;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.axonframework.commandhandling.gateway.CommandGateway;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
@@ -22,6 +24,7 @@ public class CustomerServiceImpl implements CustomerService {
 
     private final CustomerApplicationMapper customerMapper;
     private final CommandGateway commandGateway;
+    private final CustomerRepository customerRepository;
 
 
     @Override
@@ -61,5 +64,20 @@ public class CustomerServiceImpl implements CustomerService {
                 .message("Customer saved successfully")
                 .build();
     }
+
+
+    @Override
+    public ResponseEntity<Boolean> existsCustomer(UUID customerId) {
+        log.info("CustomerId: {}", customerId);
+        boolean exists = customerRepository.existsById(customerId);
+
+        if (!exists) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(true);
+    }
+
+
 
 }

@@ -1,3 +1,10 @@
+axon:
+  axonserver:
+    enabled: false
+  serializer:
+    general: jackson
+    events: jackson
+    messages: jackson
 eureka:
   instance:
     instance-id: ${spring.application.name}
@@ -6,7 +13,16 @@ server:
   port: 20261
 spring:
   application:
-    name: account
+    name: account-service
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    username: itpusr
+    password: itp@168
+    url: jdbc:postgresql://localhost:16851/db_account
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
   profiles:
     active: dev
   config:
@@ -16,3 +32,6 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: http://localhost:9090
+
+customer-service:
+    url: http://localhost:8080
