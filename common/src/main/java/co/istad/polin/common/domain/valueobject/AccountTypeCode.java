@@ -1,4 +1,4 @@
-package co.istad.polin.account_service.domain.valueobject;
+package co.istad.polin.common.domain.valueobject;
 
 public enum AccountTypeCode {
     SAVING,

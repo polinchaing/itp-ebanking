@@ -1,6 +1,6 @@
 package co.istad.polin.account_service.data.entity;
 
-import co.istad.polin.account_service.domain.valueobject.AccountTypeCode;
+import co.istad.polin.common.domain.valueobject.AccountTypeCode;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

@@ -1,6 +1,15 @@
 axon:
   axonserver:
     enabled: false
+  kafka:
+    bootstrap-servers: localhost:29092,localhost:29094,localhost:29096
+    default-topic: Axon.AccountCQRS.Events
+    client-id: kafka-axon-account-query
+    message-converter-mode: default # alternative is cloud_event <https://cloudevents.io/>
+    properties:
+      security.protocol: PLAINTEXT # PLAINTEXT for no security purpose
+    consumer:
+      event-processor-mode: pooled_streaming
   serializer:
     general: jackson
     events: jackson
@@ -12,10 +21,6 @@ eureka:
 server:
   port: 20263
 spring:
-  jpa:
-    hibernate:
-      ddl-auto: none
-    open-in-view: false
   liquibase:
     enabled: true
     driver-class-name: org.postgresql.Driver
@@ -27,9 +32,7 @@ spring:
     username: itpusr
     password: itp@168
   application:
-    name: account-query-service
-  profiles:
-    active: dev
+    name: account-query
   config:
     import: optional:configserver:http://localhost:8888
 #  security:

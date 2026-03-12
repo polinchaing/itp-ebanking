@@ -1,10 +1,6 @@
-package co.istad.polin.account_service.domain.event;
+package co.istad.polin.common.domain.valueobject.event;
 
-import co.istad.polin.account_service.domain.valueobject.AccountTypeCode;
-import co.istad.polin.common.domain.valueobject.AccountId;
-import co.istad.polin.common.domain.valueobject.BranchId;
-import co.istad.polin.common.domain.valueobject.CustomerId;
-import co.istad.polin.common.domain.valueobject.Money;
+import co.istad.polin.common.domain.valueobject.*;
 import lombok.Builder;
 
 import java.time.ZonedDateTime;
